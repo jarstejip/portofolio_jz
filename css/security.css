@@ -1,0 +1,262 @@
+/* ===== SECURITY GATE ===== */
+#security-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: #020510;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#security-gate.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.gate-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 50%, rgba(6, 182, 212, 0.12) 0%, transparent 50%);
+}
+
+.gate-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(124, 58, 237, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124, 58, 237, 0.08) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+}
+
+.gate-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 480px;
+    padding: 20px;
+}
+
+/* Shield Icon */
+.gate-shield {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 32px;
+    position: relative;
+}
+
+.gate-shield-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.6));
+    animation: shieldPulse 2s ease-in-out infinite;
+}
+
+@keyframes shieldPulse {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.6));
+        transform: scale(1);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 40px rgba(124, 58, 237, 0.9));
+        transform: scale(1.05);
+    }
+}
+
+.gate-shield-ring {
+    position: absolute;
+    inset: -20px;
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    border-radius: 50%;
+    animation: ringExpand 2s ease-in-out infinite;
+}
+
+.gate-shield-ring-2 {
+    position: absolute;
+    inset: -38px;
+    border: 1px solid rgba(124, 58, 237, 0.15);
+    border-radius: 50%;
+    animation: ringExpand 2s ease-in-out infinite 0.5s;
+}
+
+@keyframes ringExpand {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Title */
+.gate-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.gate-subtitle {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 36px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Scan Line */
+.gate-scan-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 100px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.gate-scan-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, #7c3aed, #06b6d4);
+    width: 0%;
+    transition: width 0.1s linear;
+    position: relative;
+}
+
+.gate-scan-fill::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background: #67e8f9;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #67e8f9;
+}
+
+.gate-scan-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.gate-scan-status {
+    color: #06b6d4;
+}
+
+.gate-scan-percent {
+    color: #a78bfa;
+    font-weight: 700;
+}
+
+/* Checks */
+.gate-checks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.gate-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.gate-check.done {
+    border-color: rgba(34, 197, 94, 0.25);
+    background: rgba(34, 197, 94, 0.05);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.gate-check.active {
+    border-color: rgba(124, 58, 237, 0.4);
+    background: rgba(124, 58, 237, 0.08);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.gate-check-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.gate-check.done .gate-check-icon {
+    background: rgba(34, 197, 94, 0.2);
+    border-color: rgba(34, 197, 94, 0.5);
+    color: #22c55e;
+}
+
+.gate-check.active .gate-check-icon {
+    background: rgba(124, 58, 237, 0.2);
+    border-color: rgba(124, 58, 237, 0.5);
+    color: #a78bfa;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Scan line overlay */
+.scan-line-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 0%,
+            rgba(124, 58, 237, 0.03) 50%,
+            transparent 100%);
+    background-size: 100% 8px;
+    animation: scanOverlay 3s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scanOverlay {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 0 100vh;
+    }
+}

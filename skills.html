@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Fajar Kencana's technical skills — Frontend, Backend, Design, and DevOps proficiencies." />
+    <meta name="robots" content="index, follow" />
+    <title>Skills — Fajar Kencana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/security.css" />
+    <style>
+        .skills-category {
+            margin-bottom: 60px;
+        }
+
+        .skills-category-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .skills-category-title span {
+            font-size: 1.5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px 50px;
+        }
+
+        .skills-wrapper {}
+
+        /* Tech pills */
+        .tech-pill-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .tech-pill:hover {
+            border-color: var(--primary);
+            background: rgba(124, 58, 237, 0.08);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-neon);
+        }
+
+        .tech-pill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Radar chart placeholder */
+        .radar-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+
+        /* Cert card */
+        .cert-card {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cert-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .cert-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .cert-issuer {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    <div id="page-transition" class="page-transition enter"></div>
+
+    <div id="security-gate">
+        <div class="gate-bg"></div>
+        <div class="gate-grid"></div>
+        <div class="scan-line-overlay"></div>
+        <div class="gate-content">
+            <div class="gate-shield">
+                <div class="gate-shield-ring-2"></div>
+                <div class="gate-shield-ring"></div>
+                <svg class="gate-shield-svg" viewBox="0 0 100 110" fill="none">
+                    <defs>
+                        <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#7c3aed" />
+                            <stop offset="100%" stop-color="#06b6d4" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M50 5 L90 22 L90 55 C90 80 70 98 50 105 C30 98 10 80 10 55 L10 22 Z"
+                        fill="url(#shieldGrad)" opacity="0.15" stroke="url(#shieldGrad)" stroke-width="2" />
+                    <path d="M50 18 L78 30 L78 55 C78 72 65 86 50 91 C35 86 22 72 22 55 L22 30 Z"
+                        fill="url(#shieldGrad)" opacity="0.2" />
+                    <path d="M35 52 L46 63 L66 42" stroke="#06b6d4" stroke-width="4" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h1 class="gate-title">Security Verification</h1>
+            <p class="gate-subtitle">// Establishing secure connection...</p>
+            <div class="gate-scan-bar">
+                <div class="gate-scan-fill" id="gate-fill"></div>
+            </div>
+            <div class="gate-scan-info">
+                <span class="gate-scan-status" id="gate-status">Initializing...</span>
+                <span class="gate-scan-percent" id="gate-percent">0%</span>
+            </div>
+            <div class="gate-checks" id="gate-checks"></div>
+        </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="nav-logo-icon">FK</div>
+            <span class="nav-logo-text">Fajar Kencana</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-social">
+            <a href="https://github.com/JARSTEJIP" target="_blank" rel="noopener" title="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.04c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+            </a>
+            <a href="https://www.tiktok.com/@jzneverd1e" target="_blank" rel="noopener" title="TikTok">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.15 8.15 0 0 0 4.77 1.52V6.73a4.85 4.85 0 0 1-1-.04z" />
+                </svg>
+            </a>
+        </div>
+        <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+
+    <div class="page-hero">
+        <div class="page-hero-content">
+            <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Skills</span></div>
+            <h1 class="section-title">My <span>Skills</span></h1>
+            <p style="color:var(--text-secondary);font-size:0.95rem;">Technologies and tools I work with.</p>
+        </div>
+        <div class="page-hero-number">02</div>
+    </div>
+
+    <section class="section">
+        <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:start;" class="reveal">
+
+            <!-- Skill Bars -->
+            <div class="skills-wrapper">
+                <div class="skills-category">
+                    <div class="skills-category-title"><span>🎨</span> Frontend Development</div>
+                    <div class="skills-grid">
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar-header"><span class="skill-bar-name">HTML / CSS</span><span
+                                    class="skill-bar-percent">95%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-percent="95"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar-header"><span class="skill-bar-name">JavaScript</span><span
+                                    class="skill-bar-percent">88%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-percent="88"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar-header"><span class="skill-bar-name">React.js</span><span
+                                    class="skill-bar-percent">85%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-percent="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar-header"><span class="skill-bar-name">Next.js</span><span
+                                    class="skill-bar-percent">80%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-percent="80"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar-header"><span class="skill-bar-name">Vue.js</span><span
+                                    class="skill-bar-percent">72%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-percent="72"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar-header"><span class="skill-bar-name">TypeScript</span><span
+                                    class="skill-bar-percent">78%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-percent="78"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <div class="skills-category-title"><span>⚙️</span> Backend Development</div>
+                    <div class="skills-grid">
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar-header"><span class="skill-bar-name">Node.js</span><span
+                                    class="skill-bar-percent">82%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-percent="82"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar-header"><span class="skill-bar-name">Express.js</span><span
+                                    class="skill-bar-percent">80%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-percent="80"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar-header"><span class="skill-bar-name">MongoDB</span><span
+                                    class="skill-bar-percent">75%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-percent="75"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar-header"><span class="skill-bar-name">PostgreSQL</span><span
+                                    class="skill-bar-percent">70%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-percent="70"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <div class="skills-category-title"><span>🛠️</span> Tools & DevOps</div>
+                    <div class="skills-grid">
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar-header"><span class="skill-bar-name">Git / GitHub</span><span
+                                    class="skill-bar-percent">90%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-percent="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar-header"><span class="skill-bar-name">Figma</span><span
+                                    class="skill-bar-percent">85%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-percent="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar-header"><span class="skill-bar-name">Docker</span><span
+                                    class="skill-bar-percent">60%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-percent="60"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar-header"><span class="skill-bar-name">Vercel / Netlify</span><span
+                                    class="skill-bar-percent">88%</span></div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" data-percent="88"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side -->
+            <div>
+                <!-- Radar Canvas -->
+                <div class="glass-card" style="padding:28px;margin-bottom:24px;">
+                    <div
+                        style="font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:16px;">
+                        // Skill Overview</div>
+                    <div class="radar-wrap">
+                        <canvas id="radar-canvas" width="280" height="280"></canvas>
+                    </div>
+                </div>
+
+                <!-- Certs -->
+                <div class="section-badge" style="margin-bottom:16px;">// certifications</div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="cert-card glass-card">
+                        <div class="cert-icon"
+                            style="background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.25);">🏆</div>
+                        <div>
+                            <div class="cert-title">Google UX Design Certificate</div>
+                            <div class="cert-issuer">Google · 2024</div>
+                        </div>
+                    </div>
+                    <div class="cert-card glass-card">
+                        <div class="cert-icon"
+                            style="background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.25);">🎓</div>
+                        <div>
+                            <div class="cert-title">Full Stack Web Developer</div>
+                            <div class="cert-issuer">Dicoding Indonesia · 2023</div>
+                        </div>
+                    </div>
+                    <div class="cert-card glass-card">
+                        <div class="cert-icon"
+                            style="background:rgba(6,182,212,0.15);border:1px solid rgba(6,182,212,0.25);">☁️</div>
+                        <div>
+                            <div class="cert-title">AWS Cloud Practitioner</div>
+                            <div class="cert-issuer">Amazon · 2023</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tech Pills -->
+        <div style="margin-top:60px;" class="reveal">
+            <div class="section-badge" style="margin-bottom:20px;">// all technologies</div>
+            <div class="tech-pill-grid">
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#f97316;box-shadow:0 0 6px #f97316;"></div>HTML5
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#06b6d4;box-shadow:0 0 6px #06b6d4;"></div>CSS3
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#f59e0b;box-shadow:0 0 6px #f59e0b;"></div>JavaScript
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#3b82f6;box-shadow:0 0 6px #3b82f6;"></div>TypeScript
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#61dafb;box-shadow:0 0 6px #61dafb;"></div>React
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#ffffff;box-shadow:0 0 6px #888;"></div>Next.js
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#41b883;box-shadow:0 0 6px #41b883;"></div>Vue.js
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#22c55e;box-shadow:0 0 6px #22c55e;"></div>Node.js
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#ffffff;box-shadow:0 0 6px #888;"></div>Express
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#22c55e;box-shadow:0 0 6px #22c55e;"></div>MongoDB
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#3b82f6;box-shadow:0 0 6px #3b82f6;"></div>PostgreSQL
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#f97316;box-shadow:0 0 6px #f97316;"></div>Git
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#ec4899;box-shadow:0 0 6px #ec4899;"></div>Figma
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#2496ed;box-shadow:0 0 6px #2496ed;"></div>Docker
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#06b6d4;box-shadow:0 0 6px #06b6d4;"></div>Tailwind CSS
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#7c3aed;box-shadow:0 0 6px #7c3aed;"></div>GSAP
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#f59e0b;box-shadow:0 0 6px #f59e0b;"></div>Firebase
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#ec4899;box-shadow:0 0 6px #ec4899;"></div>REST APIs
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#22c55e;box-shadow:0 0 6px #22c55e;"></div>GraphQL
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#f97316;box-shadow:0 0 6px #f97316;"></div>Webpack
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#7c3aed;box-shadow:0 0 6px #7c3aed;"></div>Vite
+                </div>
+                <div class="tech-pill">
+                    <div class="tech-pill-dot" style="background:#3b82f6;box-shadow:0 0 6px #3b82f6;"></div>Jest
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <div class="footer-brand-name">Fajar Kencana</div>
+                <p class="footer-brand-desc">Creative Web Developer building stunning digital experiences.</p>
+                <div class="footer-social">
+                    <a href="https://github.com/JARSTEJIP" target="_blank" rel="noopener"><svg width="16" height="16"
+                            viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.04c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z" />
+                        </svg></a>
+                    <a href="https://www.tiktok.com/@jzneverd1e" target="_blank" rel="noopener"><svg width="16"
+                            height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.15 8.15 0 0 0 4.77 1.52V6.73a4.85 4.85 0 0 1-1-.04z" />
+                        </svg></a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-col-title">Navigation</div>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Connect</div>
+                <ul class="footer-links">
+                    <li><a href="https://github.com/JARSTEJIP" target="_blank">GitHub</a></li>
+                    <li><a href="https://www.tiktok.com/@jzneverd1e" target="_blank">TikTok</a></li>
+                    <li><a href="mailto:fajardika27654@gmail.com">Email</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">© 2026 <span>Fajar Kencana</span>. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="js/security.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Radar Chart
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const canvas = document.getElementById('radar-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const cx = 140, cy = 140, r = 110;
+                const labels = ['Frontend', 'Backend', 'Design', 'DevOps', 'Mobile', 'Security'];
+                const values = [0.93, 0.80, 0.85, 0.65, 0.60, 0.72];
+                const n = labels.length;
+
+                function drawRadar(progress) {
+                    ctx.clearRect(0, 0, 280, 280);
+                    // Grid
+                    for (let g = 1; g <= 4; g++) {
+                        ctx.beginPath();
+                        for (let i = 0; i < n; i++) {
+                            const a = (i * 2 * Math.PI / n) - Math.PI / 2;
+                            const rg = r * g / 4;
+                            const x = cx + rg * Math.cos(a);
+                            const y = cy + rg * Math.sin(a);
+                            i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                        }
+                        ctx.closePath();
+                        ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                    // Axes
+                    for (let i = 0; i < n; i++) {
+                        const a = (i * 2 * Math.PI / n) - Math.PI / 2;
+                        ctx.beginPath();
+                        ctx.moveTo(cx, cy);
+                        ctx.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a));
+                        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+                        ctx.stroke();
+                    }
+                    // Data
+                    ctx.beginPath();
+                    for (let i = 0; i < n; i++) {
+                        const a = (i * 2 * Math.PI / n) - Math.PI / 2;
+                        const rv = r * values[i] * progress;
+                        const x = cx + rv * Math.cos(a);
+                        const y = cy + rv * Math.sin(a);
+                        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                    }
+                    ctx.closePath();
+                    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+                    grad.addColorStop(0, 'rgba(124,58,237,0.4)');
+                    grad.addColorStop(1, 'rgba(6,182,212,0.2)');
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+                    ctx.strokeStyle = '#7c3aed';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    // Dots
+                    for (let i = 0; i < n; i++) {
+                        const a = (i * 2 * Math.PI / n) - Math.PI / 2;
+                        const rv = r * values[i] * progress;
+                        const x = cx + rv * Math.cos(a);
+                        const y = cy + rv * Math.sin(a);
+                        ctx.beginPath();
+                        ctx.arc(x, y, 4, 0, Math.PI * 2);
+                        ctx.fillStyle = '#a78bfa';
+                        ctx.fill();
+                    }
+                    // Labels
+                    if (progress === 1) {
+                        ctx.font = '11px Outfit, sans-serif';
+                        ctx.fillStyle = 'rgba(255,255,255,0.6)';
+                        ctx.textAlign = 'center';
+                        for (let i = 0; i < n; i++) {
+                            const a = (i * 2 * Math.PI / n) - Math.PI / 2;
+                            const lx = cx + (r + 18) * Math.cos(a);
+                            const ly = cy + (r + 18) * Math.sin(a);
+                            ctx.fillText(labels[i], lx, ly + 4);
+                        }
+                    }
+                }
+
+                let start = null;
+                function animate(ts) {
+                    if (!start) start = ts;
+                    const p = Math.min((ts - start) / 1200, 1);
+                    drawRadar(p);
+                    if (p < 1) requestAnimationFrame(animate);
+                    else drawRadar(1);
+                }
+                requestAnimationFrame(animate);
+            }, 5200);
+        });
+    </script>
+</body>
+
+</html>
